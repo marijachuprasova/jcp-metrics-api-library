@@ -1,0 +1,17 @@
+### GET token for service account without access
+POST https://public.aip.oauth.intservices.aws.intellij.net/oauth2/token
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=client_credentials&
+client_id=test-jcp-analytics-external-service-no-access&
+client_secret=6iqidR2BA3tGkDeigVlhlvTKmUARtQvKjJzKXFrcRT&
+scope=jcp-metrics-facade
+
+###GET token for service account with access
+POST https://public.aip.oauth.intservices.aws.intellij.net/oauth2/token
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=client_credentials&
+client_id=test-jcp-analytics-external-service&
+client_secret=g1TtigoS3sQoL1Zd2kpREP1as1AXoE53wX88KlGqV5&
+scope=jcp-metrics-facade
