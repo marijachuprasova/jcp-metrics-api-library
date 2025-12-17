@@ -15,4 +15,6 @@ GET http://localhost:8080/public/metrics/api/adoption/users-adoption
 ###
 
 GET https://api.stgn.jetbrainscloud.com/public/metrics/api/engagement
+
 ###
+POST https://api.stgn.jetbrainscloud.com/public/te
