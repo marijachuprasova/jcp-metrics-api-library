@@ -20,3 +20,16 @@ GET {{baseUrl}}
     &userIds=17ffc18b-a9fd-4cc4-a702-fa100f20fc71
     &perUserEffectivenessTool=aia
 Authorization: {{token}}
+
+###
+GET {{baseUrl}}
+    /metrics
+    /api
+    /credits-usage
+    /metrics
+    /users.paged
+    ?fromDate=2025-11-01
+    &toDate=2025-12-18
+    &userIds=17ffc18b-a9fd-4cc4-a702-fa100f20fc71
+    &perUserEffectivenessTool=aia
+Authorization: {{token}}
