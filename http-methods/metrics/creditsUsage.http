@@ -1,0 +1,17 @@
+@token=eyJhbGciOiJFUzI1NiIsImtpZCI6IjIifQ.eyJzdWIiOiJ0ZXN0LWpjcC1hbmFseXRpY3MtZXh0ZXJuYWwtc2VydmljZSIsImlzcyI6Imh0dHBzOi8vcHVibGljLmFpcC5vYXV0aC5pbnRzZXJ2aWNlcy5hd3MuaW50ZWxsaWoubmV0LyIsImF1ZCI6WyJqY3AtbWV0cmljcy1mYWNhZGUiLCJ0ZXN0LWpjcC1hbmFseXRpY3MtZXh0ZXJuYWwtc2VydmljZSJdLCJzY29wZSI6ImpjcC1tZXRyaWNzLWZhY2FkZSIsImNsaWVudF9pZCI6InRlc3QtamNwLWFuYWx5dGljcy1leHRlcm5hbC1zZXJ2aWNlIiwiZXhwIjoxNzY2NjY4MDcyLCJpYXQiOjE3NjY2NjQ0NzIsImNvbnRleHRfcHJpbmNpcGFsIjoiZXlKcmFXUWlPaUl5SWl3aVlXeG5Jam9pUlZNeU5UWWlmUS5leUpwYzNNaU9pSm9kSFJ3Y3pvdkwzQjFZbXhwWXk1aGFYQXViMkYxZEdndWFXNTBjMlZ5ZG1salpYTXVZWGR6TG1sdWRHVnNiR2xxTG01bGRDOGlMQ0p6ZFdJaU9pSjBaWE4wTFdwamNDMWhibUZzZVhScFkzTXRaWGgwWlhKdVlXd3RjMlZ5ZG1salpTSXNJbVY0Y0NJNk1UYzJOalkyT0RBM01pd2lZMnhwWlc1MFgybGtJam9pZEdWemRDMXFZM0F0WVc1aGJIbDBhV056TFdWNGRHVnlibUZzTFhObGNuWnBZMlVpZlEua3pFMUNvSFlHeG4zTVg5RDNFS2gyZWlVTTVMR2U5M21Dbm82VE1NMFFvaWU1VWtGcndwUHRXUGV0d3JIbGwwU0dxczZSTnZtSlNBSVdRYnA1MnNWTGcifQ.Z7ny-IawNyzPv1-po_AhmQmirNy09Mof-YrnFs0E7K4cf29rM4fr81jTZdFIeiXtDQrIKf1xdGUU2vLJ0grwSg
+@fromDate=2025-09-01
+@toDate=2025-12-18
+@userIds=a2ba2d18-65f9-4eef-1956-7ec1f7de8713
+
+### Usage: active users (total)
+GET {{base_url}}
+    /metrics
+    /api
+    /credits-usage
+    /users.paged
+    ?fromDate={{fromDate}}
+    &toDate={{toDate}}
+    &limit=2
+    &offset=2
+Accept: application/json
+Authorization: Bearer {{access_token}}

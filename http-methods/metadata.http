@@ -1,0 +1,22 @@
+@baseUrl = https://api.stgn.jetbrainscloud.com
+
+### Metadata: products
+GET {{baseUrl}}/metrics/api/metadata/products?limit={{limit}}&offset={{offset}}
+Accept: application/json
+Authorization: Bearer {{access_token}}
+
+### Metadata: versions
+GET {{baseUrl}}/metrics/api/metadata/versions?productId={{productId}}&limit={{limit}}&offset={{offset}}
+Accept: application/json
+Authorization: Bearer {{access_token}}
+
+### Metadata: teams
+GET {{baseUrl}}/metrics/api/metadata/teams?limit={{limit}}&offset={{offset}}
+Accept: application/json
+Authorization: Bearer {{access_token}}
+
+### Variables
+### @productId=
+### @limit=100
+### @offset=0
+### @access_token=

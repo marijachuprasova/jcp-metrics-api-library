@@ -1,0 +1,18 @@
+@baseUrl = https://api.stgn.jetbrainscloud.com
+
+### Events: list events (paginated)
+GET {{baseUrl}}/metrics/api/events?fromDate={{fromDate}}&toDate={{toDate}}&limit={{limit}}&offset={{offset}}
+Accept: application/json
+Authorization: Bearer {{access_token}}
+
+### Events: summary (aggregated)
+GET {{baseUrl}}/metrics/api/events/summary?fromDate={{fromDate}}&toDate={{toDate}}
+Accept: application/json
+Authorization: Bearer {{access_token}}
+
+### Variables
+### @fromDate=2025-11-01
+### @toDate=2025-11-30
+### @limit=100
+### @offset=0
+### @access_token=
