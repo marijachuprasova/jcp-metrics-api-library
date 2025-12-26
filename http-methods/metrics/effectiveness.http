@@ -1,16 +1,17 @@
-@baseUrl = https://api.stgn.jetbrainscloud.com
-@token=eyJhbGciOiJFUzI1NiIsImtpZCI6IjIifQ.eyJzdWIiOiJ0ZXN0LWpjcC1hbmFseXRpY3MtZXh0ZXJuYWwtc2VydmljZSIsImlzcyI6Imh0dHBzOi8vcHVibGljLmFpcC5vYXV0aC5pbnRzZXJ2aWNlcy5hd3MuaW50ZWxsaWoubmV0LyIsImF1ZCI6WyJqY3AtbWV0cmljcy1mYWNhZGUiLCJ0ZXN0LWpjcC1hbmFseXRpY3MtZXh0ZXJuYWwtc2VydmljZSJdLCJzY29wZSI6ImpjcC1tZXRyaWNzLWZhY2FkZSIsImNsaWVudF9pZCI6InRlc3QtamNwLWFuYWx5dGljcy1leHRlcm5hbC1zZXJ2aWNlIiwiZXhwIjoxNzY2NjY4MDcyLCJpYXQiOjE3NjY2NjQ0NzIsImNvbnRleHRfcHJpbmNpcGFsIjoiZXlKcmFXUWlPaUl5SWl3aVlXeG5Jam9pUlZNeU5UWWlmUS5leUpwYzNNaU9pSm9kSFJ3Y3pvdkwzQjFZbXhwWXk1aGFYQXViMkYxZEdndWFXNTBjMlZ5ZG1salpYTXVZWGR6TG1sdWRHVnNiR2xxTG01bGRDOGlMQ0p6ZFdJaU9pSjBaWE4wTFdwamNDMWhibUZzZVhScFkzTXRaWGgwWlhKdVlXd3RjMlZ5ZG1salpTSXNJbVY0Y0NJNk1UYzJOalkyT0RBM01pd2lZMnhwWlc1MFgybGtJam9pZEdWemRDMXFZM0F0WVc1aGJIbDBhV056TFdWNGRHVnlibUZzTFhObGNuWnBZMlVpZlEua3pFMUNvSFlHeG4zTVg5RDNFS2gyZWlVTTVMR2U5M21Dbm82VE1NMFFvaWU1VWtGcndwUHRXUGV0d3JIbGwwU0dxczZSTnZtSlNBSVdRYnA1MnNWTGcifQ.Z7ny-IawNyzPv1-po_AhmQmirNy09Mof-YrnFs0E7K4cf29rM4fr81jTZdFIeiXtDQrIKf1xdGUU2vLJ0grwSg
+@fromDate=2025-11-01
+@toDate=2025-11-30
+@userIds=a2ba2d18-65f9-4eef-1956-7ec1f7de8713
 
-###total LoC for the whole period
+###total LoC for the whole period summed by tools
 GET {{base_url}}
     /metrics
     /api
     /effectiveness
     /metrics
     /totals
-    ?fromDate=2025-09-01
-    &toDate=2025-12-18
-    &tool=junie
+    ?fromDate={{fromDate}}
+    &toDate={{toDate}}
+    &tool=nes
 Authorization: Bearer {{access_token}}
 Accept: application/json
 
@@ -20,11 +21,11 @@ GET {{base_url}}
     /api
     /effectiveness
     /metrics
-    ?fromDate=2025-09-01
-    &toDate=2025-12-18
+    ?fromDate={{fromDate}}
+    &toDate={{toDate}}
     &groupBy=day
-    &tool=junie,aia
-Authorization: Bearer {{token}}
+    &tool=nes
+Authorization: Bearer {{access_token}}
 Accept: application/json
 
 ###LoC per feature with granularity
@@ -33,26 +34,27 @@ GET {{base_url}}
     /api
     /effectiveness
     /metrics-by-feature
-    ?fromDate=2025-09-01
-    &toDate=2025-12-18
-    &groupBy=month
-    &tool=junie,aia
-Authorization: Bearer {{token}}
+    ?fromDate={{fromDate}}
+    &toDate={{toDate}}
+    &groupBy=day
+    &tool=junie
+Authorization: Bearer {{access_token}}
 Accept: application/json
 
-###LoC per feature by users
+###LoC per feature by user, granularity=day, sortBy=date
 GET {{base_url}}
     /metrics
     /api
     /effectiveness
     /metrics
     /users.paged
-    ?fromDate=2025-09-01
-    &toDate=2025-12-18
-    &tool=junie,aia_chat
+    ?fromDate={{fromDate}}
+    &toDate={{toDate}}
+    &tool=junie
     &effectivenessSortOrder=DESC
-    &limit=10
+    &limit=5
     &sortOrder=DESC
-    &cursor=2025-10-19,a2ba2d18-65f9-4eef-1956-7ec1f7de8713,aia_chat
+    &cursor=2025-11-21,a2ba2d18-65f9-4eef-ddf4-73807a2f9354,junie
+    &userIds=a2ba2d18-65f9-4eef-ddf4-73807a2f9354
 Authorization: Bearer {{access_token}}
 Accept: application/json

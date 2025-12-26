@@ -12,7 +12,6 @@ scope=jcp-metrics-facade
 %}
 
 ###GET token for service account with access
-# @name tokenRequest
 POST {{auth_url}}
 Content-Type: application/x-www-form-urlencoded
 

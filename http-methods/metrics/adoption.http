@@ -1,10 +1,9 @@
-@token=eyJhbGciOiJFUzI1NiIsImtpZCI6IjIifQ.eyJzdWIiOiJ0ZXN0LWpjcC1hbmFseXRpY3MtZXh0ZXJuYWwtc2VydmljZSIsImlzcyI6Imh0dHBzOi8vcHVibGljLmFpcC5vYXV0aC5pbnRzZXJ2aWNlcy5hd3MuaW50ZWxsaWoubmV0LyIsImF1ZCI6WyJqY3AtbWV0cmljcy1mYWNhZGUiLCJ0ZXN0LWpjcC1hbmFseXRpY3MtZXh0ZXJuYWwtc2VydmljZSJdLCJzY29wZSI6ImpjcC1tZXRyaWNzLWZhY2FkZSIsImNsaWVudF9pZCI6InRlc3QtamNwLWFuYWx5dGljcy1leHRlcm5hbC1zZXJ2aWNlIiwiZXhwIjoxNzY2NjY5OTg0LCJpYXQiOjE3NjY2NjYzODQsImNvbnRleHRfcHJpbmNpcGFsIjoiZXlKcmFXUWlPaUl5SWl3aVlXeG5Jam9pUlZNeU5UWWlmUS5leUpwYzNNaU9pSm9kSFJ3Y3pvdkwzQjFZbXhwWXk1aGFYQXViMkYxZEdndWFXNTBjMlZ5ZG1salpYTXVZWGR6TG1sdWRHVnNiR2xxTG01bGRDOGlMQ0p6ZFdJaU9pSjBaWE4wTFdwamNDMWhibUZzZVhScFkzTXRaWGgwWlhKdVlXd3RjMlZ5ZG1salpTSXNJbVY0Y0NJNk1UYzJOalkyT1RrNE5Dd2lZMnhwWlc1MFgybGtJam9pZEdWemRDMXFZM0F0WVc1aGJIbDBhV056TFdWNGRHVnlibUZzTFhObGNuWnBZMlVpZlEuVDM4VS1FZGNFRE1DMzVjNmxYZXRpb1doRFYtSG01UTJ2c2toZ19FRWE1NUZ3SVdaXzdwUnNZYkFsZ0VxNGxaSDk2ZXZ1TTRva3dacFRPN2xRUUtHYVEifQ.4nvgkeySuGO-5DeHQjkgCIb1n932FrTFUJQVo8qUBmA26UIOPYGUdYVbMenMyGJehNMPwz41PuCZa92MT0H0Lw
-@fromDate=2025-09-01
-@toDate=2025-12-18
+@fromDate=2025-11-26
+@toDate=2025-12-25
 @userIds=a2ba2d18-65f9-4eef-1956-7ec1f7de8713
 
 
-### Adoption: users adoption
+###sum of users who hit their daily quota
 GET {{base_url}}
     /metrics
     /api
@@ -14,10 +13,10 @@ GET {{base_url}}
     &toDate={{toDate}}
     &groupBy=day
 Accept: application/json
-Authorization: Bearer {{token}}
+Authorization: Bearer {{access_token}}
 
 
-### Adoption: users adoption
+###quota consumption summed by tools
 GET {{base_url}}
     /metrics
     /api
@@ -25,12 +24,12 @@ GET {{base_url}}
     /quota-consumption
     ?fromDate={{fromDate}}
     &toDate={{toDate}}
-    &groupBy=day
+    &groupBy=week
     &tool=aia
 Accept: application/json
-Authorization: Bearer {{token}}
+Authorization: Bearer {{access_token}}
 
-### Adoption: users adoption
+###number of users who used AI at least once
 GET {{base_url}}
     /metrics
     /api
@@ -38,6 +37,6 @@ GET {{base_url}}
     /users-adoption
     ?fromDate={{fromDate}}
     &toDate={{toDate}}
-    &groupBy=day
+    &groupBy=week
 Accept: application/json
-Authorization: Bearer {{token}}
+Authorization: Bearer {{access_token}}
